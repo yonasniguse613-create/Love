@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ለፍቅሬ ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    overflow:hidden;
+    background:linear-gradient(45deg,#ff9a9e,#fad0c4);
+    transition:1s;
+}
+
+.section{
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    animation:fade 1s ease-in-out;
+}
+
+@keyframes fade{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+.letter{
+    width:230px;
+    height:170px;
+    background:white;
+    border-radius:15px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.3);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:24px;
+    font-weight:bold;
+    cursor:pointer;
+    animation:float 2s infinite alternate;
+}
+
+@keyframes float{
+    from{transform:translateY(0);}
+    to{transform:translateY(-15px);}
+}
+
+button{
+    padding:12px 25px;
+    font-size:18px;
+    margin:15px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+#yes{
+    background:green;
+    color:white;
+}
+
+#no{
+    background:red;
+    color:white;
+    position:absolute;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 1️⃣ ደብዳቤ -->
+<div id="step1" class="section" style="display:flex;">
+    <div class="letter" onclick="openLetter()">
+        💌 ንካኝ
+    </div>
+</div>
+
+<!-- 2️⃣ መልዕክት -->
+<div id="step2" class="section">
+    <h1>አንቺ ሕይወቴ ነሽ ❤️</h1>
+    <p style="font-size:22px;margin-top:15px;">ሁሌም እወድሻለሁ 😘</p>
+    <button onclick="showQuestion()">ቀጣይ</button>
+</div>
+
+<!-- 3️⃣ ጥያቄ -->
+<div id="step3" class="section">
+    <h1>ትወደኛለሽ? ❤️</h1>
+    <button id="yes" onclick="yesLove()">አዎ</button>
+    <button id="no" ontouchstart="moveButton()" onmouseover="moveButton()">አይ</button>
+</div>
+
+<audio id="music">
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function openLetter(){
+    document.getElementById("music").play();
+    document.body.style.background="#ffdde1";
+    document.getElementById("step1").style.display="none";
+    document.getElementById("step2").style.display="flex";
+}
+
+function showQuestion(){
+    document.body.style.background="#ffc3a0";
+    document.getElementById("step2").style.display="none";
+    document.getElementById("step3").style.display="flex";
+}
+
+function yesLove(){
+    alert("እኔም እወድሻለሁ ❤️😘");
+}
+
+function moveButton(){
+    var button = document.getElementById("no");
+    var x = Math.random() * (window.innerWidth - 100);
+    var y = Math.random() * (window.innerHeight - 50);
+    button.style.left = x + "px";
+    button.style.top = y + "px";
+}
+
+</script>
+
+</body>
+</html>
